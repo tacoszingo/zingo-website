@@ -1,0 +1,7 @@
+# Local test secrets. Copy to .dev.vars (never commit .dev.vars).
+PORTAL_ENABLED=false
+SESSION_SECRET=change-me
+SMS_PROVIDER_KEY=
+TOAST_CLIENT_ID=
+TOAST_CLIENT_SECRET=
+TOAST_RESTAURANT_GUID=

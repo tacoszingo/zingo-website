@@ -1,0 +1,53 @@
+ZINGO WEBSITE — HOW TO MAKE CHANGES
+===================================
+
+1) CHANGE ANY TEXT, LINK, HOURS, FAQ OR MARKET
+   Open content.js in any text editor (TextEdit on Mac: Format > Make Plain Text,
+   or Notepad on Windows, or VS Code). Change the words inside the "quotes". Save.
+
+2) ADD A PHOTO OR A VIDEO
+   a. Put the file in the "photos" folder (photos: .jpg  /  videos: .mp4)
+   b. In content.js, find the matching spot and type the file name:
+        photo: "taquiza.jpg"      or      video: "taquiza.mp4"
+      You can fill both: the photo shows while the video loads.
+   c. Fill in alt: "" with a short description (required for ADA)
+
+   THE SPOTS (all in content.js)
+   Page             Spot                  Shape        Best photo or video
+   Home             home: photo / video   wide 16:9    Full-screen background: the grill, the carbón
+   Catering         Taquiza card          wide 16:9    Your team grilling at an event
+   Catering         Taquiza To-Go card    wide 16:9    Trays set up as a taco bar
+   Catering         Burrito Boxes card    wide 16:9    Wrapped burritos (+ Cafecito bottles)
+   Find the Carbón  3 market photos       square 1:1   Your stand, the grill, customers
+   Contact          Storefront            4:3          Front of the restaurant on Valley Blvd
+
+   PHOTOS: landscape, at least 1600px wide (2400px for Home), under 500 KB if you can.
+   VIDEOS: MP4, 10–20 seconds, no sound needed (they play muted on a loop),
+           under 10 MB (under 5 MB for the small spots). Every video gets a
+           Pause button automatically, and stays still for visitors who have
+           "reduce motion" turned on (ADA).
+   EMPTY SPOTS: show as tan boxes. To hide empty boxes, set
+           showEmptySlots: false   at the top of content.js.
+
+3) PUBLISH
+   Cloudflare dashboard > Workers & Pages > your site > Create deployment >
+   drag in the whole folder.
+
+Don't edit the .html, app.js or styles.css files — everything you need is in content.js.
+
+4) USE THE REAL BRAND FONT (SOFIA PRO) — optional
+   The Sofia Pro files in the brand drive have a desktop-only license (no websites).
+   Sofia Pro is included in Adobe Fonts, which allows websites:
+   a. Go to fonts.adobe.com and sign in with an Adobe Creative Cloud account
+   b. Search "Sofia Pro" > click "Add to Web Project" > name it "Zingo website" > Create
+   c. Copy the Project ID (looks like abc1xyz) — it's in the embed code: use.typekit.net/abc1xyz.css
+   d. In content.js, paste it here:  adobeFontsID: "abc1xyz",
+   Until then the site uses Poppins (free, very similar). Archivo and Ubuntu are already the real brand fonts.
+
+5) SEARCH ENGINES & AI (ChatGPT, Google, Perplexity)
+   The pages already have all the text built in, plus Google-ready business info.
+   When you edit content.js, visitors and Google see your change right away.
+   Some AI tools only read the built-in text, so after big changes (new hours,
+   new market, new FAQ), send content.js to Claude to rebuild the pages.
+   Keep name, address, phone and hours identical everywhere online (Google,
+   Yelp, Toast, Instagram, this site).

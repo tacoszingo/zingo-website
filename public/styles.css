@@ -1,0 +1,486 @@
+/* ===== ZINGO — brand colors from Brandbook 2026 ===== */
+:root{--green:#054B39;--green-dark:#092C20;--cream:#F3E5D7;--cream-light:#F4EFE9;--sand:#E9CFB7;--accent:#ED4F3C;
+--head:"sofia-pro","Poppins",system-ui,sans-serif;--body:"Archivo",system-ui,sans-serif;--label:"Ubuntu",system-ui,sans-serif;--script:"cc-spills","Yellowtail",cursive}
+/* Brand fonts: Sofia Pro = titles (falls back to Poppins until Adobe Fonts ID is added), Archivo + Ubuntu = text, CC Spills = accents (Yellowtail stand-in) */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);line-height:1.55;font-size:1.125rem}
+a{color:inherit;text-underline-offset:4px}
+img{display:block;max-width:100%}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--cream);color:var(--green-dark);padding:.75rem 1rem;font-weight:700;z-index:50;border-radius:4px}
+.skip:focus{top:1rem}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.caps{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ================= HOME (full-screen photo, like Wake and Late) ================= */
+.home-page{min-height:100vh;color:var(--cream);background:var(--green-dark)}
+.home-bg{position:fixed;inset:0;z-index:-1;
+  /* PHOTO SLOT: put your photo at photos/home.jpg (landscape, 2400px wide). Until then the green shows. */
+  background:linear-gradient(rgba(9,44,32,.55),rgba(9,44,32,.55)),url("photos/home.jpg") center/cover no-repeat,var(--green)}
+.home-bg video{width:100%;height:100%;object-fit:cover}
+.home-wrap{min-height:100vh;display:flex;flex-direction:column;padding:clamp(1.5rem,5vw,4rem) clamp(1.5rem,18vw,22rem)}
+.home-logo{display:block;width:clamp(150px,18vw,230px);color:var(--cream)}
+.home-logo svg{width:100%;height:auto}
+.home-nav{margin-top:clamp(3rem,10vh,7rem)}
+.home-nav ul{list-style:none;display:grid;gap:clamp(1rem,3vh,1.75rem)}
+.home-nav a{font-family:var(--head);font-weight:500;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1;margin-left:-.06em;text-decoration:none;display:inline-block;min-height:48px}
+.home-nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px}
+.home-foot{margin-top:auto;padding-top:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.home-foot .tag{font-size:1rem}
+.icons{list-style:none;display:flex;gap:1rem}
+.icons a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px}
+.icons svg{width:32px;height:32px}
+.stamp{position:fixed;right:clamp(1rem,8vw,8rem);top:clamp(1rem,12vh,8rem);width:clamp(110px,14vw,170px);color:var(--accent);pointer-events:none}
+@media (max-width:700px){.stamp{display:none}}
+.pause{min-height:48px;padding:0 1.1rem;border-radius:999px;border:2px solid var(--cream);background:rgba(9,44,32,.8);color:var(--cream);font:700 .95rem var(--head);cursor:pointer}
+
+/* ================= INNER PAGES (cream, like Wake and Late's order pages) ================= */
+.inner{background:var(--cream-light);color:var(--green-dark);min-height:100vh;display:flex;flex-direction:column}
+.topbar{border-bottom:1px solid rgba(9,44,32,.2);background:var(--cream-light)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:.9rem clamp(1rem,4vw,2rem);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.topbar .logo{color:var(--green);display:block;width:110px}
+.topbar .logo svg{width:100%;height:auto;display:block}
+.topbar nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+.topbar nav a{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent}
+.topbar nav a:hover,.topbar nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:48px;padding:0 1.5rem;background:var(--green);color:var(--cream);font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.95rem;text-decoration:none;border:2px solid var(--green)}
+.btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover{background:var(--green);color:var(--cream)}
+.topbar .btn{margin-left:auto}
+main.page{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) clamp(1rem,4vw,2rem)}
+.page h1{font-family:var(--head);font-weight:500;font-size:clamp(2.5rem,6vw,3.75rem);line-height:1.1;margin-bottom:1.5rem;color:var(--green)}
+.page h2{font-family:var(--head);font-weight:500;font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;color:var(--green)}
+.lede{font-size:1.25rem;max-width:42rem}
+.list{list-style:none;border-top:1px solid rgba(9,44,32,.25);margin-top:2rem}
+.list > li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.25rem;padding:2rem 0;border-bottom:1px solid rgba(9,44,32,.25)}
+.list .meta{margin-top:.6rem;font-size:.9rem;color:var(--green)}
+.list p{margin-top:.5rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chips li{border:1px solid rgba(9,44,32,.45);padding:.3rem .7rem;font:700 .8rem var(--head);letter-spacing:.14em;text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(2rem,5vw,4rem);margin-top:2.5rem;align-items:start}
+.photo{aspect-ratio:4/3;background:var(--sand);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.slot{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(9,44,32,.45);padding:1rem;font-size:.95rem}
+.photos3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:3rem}
+.photos3 .photo{aspect-ratio:1/1}
+@media (max-width:640px){.photos3{grid-template-columns:1fr 1fr}.photos3 .photo:last-child{grid-column:span 2;aspect-ratio:2/1}}
+.checks{list-style:none;margin-top:1rem;display:grid;gap:.6rem}
+.checks li{padding-left:1.5rem;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:.6em;width:.6rem;height:.6rem;background:var(--accent);border-radius:50%}
+.clients{margin-top:.75rem;font-weight:600}
+dl.hours{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.5rem;margin-top:1rem}
+dl.hours dt{font-weight:700}
+.map{width:100%;aspect-ratio:4/3;border:0;background:var(--sand)}
+.contact-block + .contact-block{margin-top:2rem}
+.contact-block h2{font-size:1rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+.big-link{font-family:var(--head);font-size:clamp(1.5rem,3vw,2rem);font-weight:500}
+.site-foot{background:var(--green-dark);color:var(--cream)}
+.site-foot-in{max-width:1180px;margin:0 auto;padding:1.75rem clamp(1rem,4vw,2rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;font-size:1rem}
+.site-foot .icons svg{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= Home link subtitles ================= */
+.home-nav small{display:block;font-family:var(--body);font-size:.95rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.9;margin-top:.4rem;padding-left:.5rem}
+
+/* ================= Forms (accessible) ================= */
+.form{display:grid;gap:1.25rem;margin-top:1.5rem;max-width:44rem}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+.field label,.form legend{display:block;font-weight:700;margin-bottom:.35rem}
+.field .hint{display:block;font-weight:400;font-size:.95rem;margin-top:-.2rem;margin-bottom:.35rem}
+.req{color:var(--green)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-height:48px;padding:.65rem .8rem;font:inherit;color:var(--green-dark);background:#fff;border:2px solid #5d6b64;border-radius:0}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-color:var(--green)}
+fieldset{border:0}
+.opts{display:grid;gap:.5rem}
+.opt{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.opt input{width:22px;height:22px;accent-color:var(--green)}
+.form button{justify-self:start;cursor:pointer;font-size:1rem}
+.status{font-weight:700;padding:.9rem 1rem;border-left:5px solid var(--green);background:#fff}
+.status:empty{display:none}
+.status.err{border-left-color:#9b2c1c}
+
+/* ================= FAQ ================= */
+.faq{margin-top:1.5rem;border-top:1px solid rgba(9,44,32,.25)}
+.faq details{border-bottom:1px solid rgba(9,44,32,.25)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:56px;padding:1rem 0;font-family:var(--head);font-weight:500;font-size:1.25rem;color:var(--green)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details > div{padding:0 0 1.25rem;max-width:44rem}
+
+/* ================= Catering types ================= */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:1.5rem}
+.type{background:#fff;border:1px solid rgba(9,44,32,.2);padding:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.type .photo{aspect-ratio:4/3;margin:-1.5rem -1.5rem .5rem}
+.type .for{font-size:.95rem;color:var(--green);font-weight:700}
+.section{margin-top:clamp(3rem,7vw,5rem)}
+.order-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-top:2rem;background:#fff;border:1px solid rgba(9,44,32,.2);padding:clamp(1.25rem,3vw,2.5rem)}
+.order-card .photo{aspect-ratio:4/3}
+.btn.big{min-height:56px;padding:0 2rem;font-size:1.05rem}
+.small{font-size:.95rem}
+
+/* ================= BRAND FONTS + ORANGE ACCENTS ================= */
+.script{font-family:var(--script);color:var(--accent);font-size:clamp(2rem,4vw,2.75rem);line-height:1.1;font-weight:400;text-transform:none;letter-spacing:0}
+/* orange text only sits on the darkest green (#092C20) at large sizes: 4.15:1, passes WCAG AA for large text */
+.home-page{background:var(--green-dark)}
+.home-bg{background:linear-gradient(rgba(9,44,32,.72),rgba(9,44,32,.72)),var(--green-dark)}
+.home-script{margin-bottom:.35rem}
+.home-nav a{font-weight:600}
+.home-nav a:hover,.home-nav a:focus-visible{color:var(--cream);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:5px;text-underline-offset:8px}
+
+.topbar{border-bottom:1px solid rgba(9,44,32,.2)}
+.btn.order{background:var(--accent);border-color:var(--accent);color:var(--green-dark);font-size:1.2rem;letter-spacing:.1em;font-weight:700}
+.btn.order:hover{background:var(--cream);border-color:var(--cream);color:var(--green-dark)}
+.topbar .btn.order{min-height:48px;padding:0 1.25rem}
+
+.page-hero{background:var(--green-dark);color:var(--cream)}
+.page-hero-in{max-width:1100px;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) clamp(1rem,4vw,2rem)}
+.page-hero h1{font-family:var(--head);font-weight:700;font-size:clamp(2.5rem,6vw,4rem);line-height:1.05;color:var(--cream);margin:.25rem 0 0}
+.page-hero .lede{color:var(--cream-light);margin-top:1rem}
+.page{max-width:1100px;margin:0 auto;padding:clamp(2.5rem,6vw,4rem) clamp(1rem,4vw,2rem)}
+.page h2{font-family:var(--head);font-weight:700}
+.page h2::before{content:"";display:block;width:56px;height:6px;background:var(--accent);margin-bottom:.75rem}
+.faq summary,.list h2{font-family:var(--head);font-weight:600}
+.faq summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--green-dark);font-weight:700;font-size:1.35rem}
+.faq details[open] summary::after{content:"–"}
+.list h2::before{display:none}
+.type{border-top:0}
+.type .photo{margin-top:-1.5rem}
+.site-foot{border-top:0}
+
+.contact-block h3{color:var(--green)}
+.contact-block h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:.5rem;vertical-align:middle}
+main{flex:1}
+
+.home-sub{margin-top:.9rem;font-family:var(--label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:var(--cream-light)}
+.nap{width:100%;font-size:.95rem;color:var(--cream-light)}
+.nap a{color:inherit}
+.home-nap{margin-top:1.25rem}
+
+/* ================= CALL BUTTON + LANGUAGE SWITCH ================= */
+.ico{width:1.1em;height:1.1em;flex:none}
+.lang-switch{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .25rem;font-family:var(--label);font-weight:700;font-size:.95rem;letter-spacing:.06em;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.lang-switch.on-dark{color:var(--cream)}
+.topbar .lang-switch{margin-left:auto}
+.topbar .btn.order{margin-left:0}
+.topbar .btn.call{min-height:48px;padding:0 1rem}
+.home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:clamp(2rem,5vh,3rem)}
+.btn.call-home{background:var(--cream);border-color:var(--cream);color:var(--green-dark);font-size:1.05rem}
+.btn.call-home:hover{background:var(--accent);border-color:var(--accent)}
+/* keep the top bar on one line on computers */
+.topbar-in{gap:.75rem 1.25rem}
+.topbar nav ul{gap:.25rem 1.25rem}
+.topbar nav a{font-size:.85rem;letter-spacing:.12em}
+.topbar .btn.call{font-size:.85rem;letter-spacing:.1em;padding:0 .9rem}
+.topbar .btn.order{letter-spacing:.08em;padding:0 1rem}
+
+/* ================= LANGUAGE SWITCH IN THE CORNER ================= */
+.lang-bar{background:var(--green-dark);display:flex;justify-content:flex-end;padding:.15rem clamp(1rem,4vw,2rem)}
+.lang-bar .lang-switch{color:var(--cream);font-size:.9rem;min-height:40px}
+.lang-bar .lang-switch:hover{color:var(--accent)}
+.home-page .lang-bar{position:absolute;top:0;right:0;background:transparent;z-index:5}
+.home-page .stamp{top:clamp(3.5rem,13vh,8.5rem)}
+.home-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.5rem}
+.home-bottom .home-nap{margin-top:0;width:auto}
+.btn span{white-space:nowrap}
+@media (max-width:480px){.btn.call-home{font-size:.85rem;letter-spacing:.06em;padding:0 1rem;gap:.35em}}
+@media (max-width:480px){.btn.call-home span[data-text="phone"]{display:none}.btn.call-home{font-size:.95rem}}
+.nap-call{font-weight:700;white-space:nowrap}
+/* ===== homepage scales smoothly with the window ===== */
+.home-wrap{padding-left:clamp(1.25rem,14vw,18rem);padding-right:clamp(1.25rem,6vw,6rem)}
+.home-logo{width:clamp(140px,16vw,230px)}
+.home-sub{font-size:clamp(.72rem,1.1vw,.95rem);letter-spacing:.12em;max-width:min(100%,46rem)}
+.home-nav a{font-size:clamp(2rem,4.6vw,3.5rem)}
+.home-nav small{font-size:clamp(.72rem,1vw,.95rem)}
+.home-script{font-size:clamp(1.75rem,3.2vw,2.75rem)}
+.stamp{width:clamp(96px,11vw,170px)}
+
+/* top bar on smaller windows: logo + buttons on top, menu links underneath */
+@media (max-width:1050px){
+  .topbar-in{flex-wrap:wrap}
+  .topbar .btn.call{margin-left:auto}
+  .topbar nav{order:3;width:100%}
+}
+@media (max-width:480px){
+  .topbar .btn.call,.topbar .btn.order{font-size:.8rem;padding:0 .7rem;letter-spacing:.06em}
+  .topbar .logo{width:90px}
+}
+@media (max-width:480px){
+  .topbar .logo{flex-basis:100%}
+  .topbar .btn.call{margin-left:0}
+  .topbar .btn.call,.topbar .btn.order{flex:1 1 auto}
+}
+@media (max-width:480px){.topbar .logo svg{width:96px}}
+/* catering cards: calmer titles, cleaner reading flow */
+.type{gap:.5rem}
+.type h3{font-family:var(--head);font-weight:700;font-size:1.35rem;letter-spacing:.02em;text-transform:none;color:var(--green);line-height:1.2;margin-top:.25rem}
+.type .for{font-size:.9rem;line-height:1.4}
+.type .for:first-of-type{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-family:var(--label)}
+.type p:not(.for){line-height:1.6}
+.type .for:last-child{margin-top:auto;padding-top:.75rem;border-top:1px solid rgba(9,44,32,.15);font-weight:600}
+
+/* 1992 stamp: corner on big screens, next to the logo on smaller ones */
+.home-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+@media (max-width:1100px){
+  .home-page .stamp{position:static;display:block;flex:none;width:clamp(76px,16vw,130px);margin-top:.25rem}
+}
+@media (max-width:480px){.home-page .stamp{width:72px}.home-id{max-width:calc(100% - 84px)}}
+@media (max-width:480px){.home-page .stamp{margin-top:1.75rem}}
+/* ================= CATERING PAGE (brief update) ================= */
+.eyebrow{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.9rem;color:var(--cream-light);margin-bottom:.5rem}
+.page-hero .lede + .lede{margin-top:.75rem}
+.hero-actions{margin-top:1.75rem}
+.btn.ghost.on-dark{color:var(--cream);border-color:var(--cream);background:transparent}
+.btn.ghost.on-dark:hover{background:var(--cream);color:var(--green-dark)}
+.section-intro{max-width:44rem;margin-top:.5rem}
+.type h3{font-size:1.2rem}
+.type-body p+p{margin-top:.6rem}
+.type .for.best{margin-top:auto;padding-top:.75rem;border-top:1px solid rgba(9,44,32,.15);font-weight:400;font-family:var(--body);text-transform:none;letter-spacing:0}
+.type .for.best strong{font-weight:700}
+.type .btn{align-self:flex-start;margin-top:.5rem;font-size:.85rem;padding:0 1rem;min-height:44px}
+.type .for:first-of-type{border-top:0}
+.form .group{border:0;padding:0;margin:0;display:grid;gap:1rem}
+.form .group > legend{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--green);margin-bottom:.75rem}
+.err{display:block;margin-top:.35rem;color:#9b2c1c;font-weight:700;font-size:.95rem}
+.err::before{content:"! ";}
+[aria-invalid="true"]{border-color:#9b2c1c!important}
+.faq details > div p+p{margin-top:.6rem}
+.cta-final{background:#fff;border:1px solid rgba(9,44,32,.15);padding:clamp(1.5rem,4vw,2.5rem)}
+.cta-final > div p{max-width:44rem;margin-top:.75rem}
+.cta-final .actions{margin-top:1.5rem}
+.cta-more{margin-top:1rem}
+.clients{font-weight:600}
+.btn{text-align:center}
+.type .btn{padding:.5rem 1rem;line-height:1.3}
+@media (max-width:560px){.hero-actions .btn,.cta-final .btn{width:100%;padding:.6rem 1rem;line-height:1.25}}
+/* info-only catering cards: equal height, no empty bottom space */
+.types{align-items:stretch}
+.type{height:100%;padding-bottom:1.5rem}
+.type .for.best{margin-top:auto;padding-top:.85rem}
+/* compact general contact form */
+.form.compact{gap:.9rem;max-width:44rem}
+.form.compact .row2{gap:.9rem 1.25rem}
+.form.compact textarea{min-height:120px}
+.req-note{font-size:.9rem;margin-top:-.25rem}
+.catering-link{margin-top:1.25rem;font-size:1rem}
+.catering-link a{font-weight:700}
+/* Come Visit: compact contact details */
+.contact-block + .contact-block{margin-top:1.1rem}
+.contact-block h3{margin-bottom:.2rem}
+.big-link{font-size:1.25rem;font-weight:600}
+dl.hours{margin-top:.25rem;gap:.15rem 1.25rem}
+.grid2{margin-top:1.5rem}
+.page .grid2 + .section{margin-top:clamp(2rem,5vw,3rem)}
+/* catering page: lighter, shorter */
+.page-hero-in{padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.page > .section:first-child{margin-top:0}
+.cta-final{padding:clamp(1.25rem,3vw,2rem)}
+/* catering page: compact (exact-copy update) */
+.page-hero-in{padding-top:clamp(1.75rem,4vw,2.75rem);padding-bottom:clamp(1.75rem,4vw,2.75rem)}
+.page-hero h1{font-size:clamp(2rem,4.5vw,3.25rem)}
+.page-hero .lede{font-size:1.1rem;max-width:40rem}
+.trusted{font-size:.9rem;color:var(--green-dark);padding:.75rem 0;border-bottom:1px solid rgba(9,44,32,.15);margin-bottom:0}
+.trusted-label{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--green);margin-right:.5rem}
+.page{padding-top:clamp(1.25rem,3vw,2rem)}
+.section{margin-top:clamp(2rem,5vw,3.25rem)}
+.types{gap:1rem;margin-top:1.25rem}
+.type{padding:1.1rem 1.1rem 1.1rem;gap:.4rem}
+.type .photo{aspect-ratio:16/9;margin:-1.1rem -1.1rem .4rem}
+.type h3{font-size:1.15rem}
+.type-body p{font-size:1rem;line-height:1.5}
+.type .for.best{padding-top:.6rem;font-size:.88rem}
+.types .type .photo{aspect-ratio:16/9}
+
+/* ================= BRANDBOOK TYPOGRAPHY (page 31–32) =================
+   Sofia Pro  → titles (bold, caps)        [Poppins stands in until the Adobe Fonts ID is added]
+   CC Spills  → accents (orange script)    [Yellowtail stands in until a web license is added]
+   Archivo    → body text + small tracked caps labels ("TACOS & CATERING", "SABOR A TRADICIÓN")
+   Ubuntu     → bold italic caps lists ("TACOS · QUESADILLAS · BURRITOS · BOWLS")               */
+:root{--label:"Archivo",system-ui,sans-serif;--menu:"Ubuntu",system-ui,sans-serif}
+
+/* titles: Sofia Pro bold caps */
+.page-hero h1,.page h2,.home-nav a,.type h3,.list h2,.cta-final h2{
+  font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
+.page-hero h1{font-size:clamp(1.9rem,4.2vw,3rem)}
+.page h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.list h2{font-size:clamp(1.15rem,2.4vw,1.45rem)}
+.type h3{font-size:1.05rem;letter-spacing:.03em}
+.home-nav a{font-size:clamp(1.8rem,4.1vw,3.1rem);letter-spacing:.01em}
+
+/* small tracked labels, menus and buttons: Archivo caps */
+.caps,.eyebrow,.trusted-label,.topbar nav a,.btn,.lang-switch,.contact-block h3,.chips li,.req-note{
+  font-family:var(--label);font-weight:700}
+.btn{letter-spacing:.14em}
+.btn.order{letter-spacing:.1em}
+
+/* Ubuntu bold italic caps: service lines and the homepage tagline/subtitles */
+.type .sub,.home-nav small,.home-sub,.list .meta{
+  font-family:var(--menu);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+
+/* body text and questions: Archivo */
+body,.faq summary,.lede,.section-intro,.type-body p,.form label,.form legend,.opt{font-family:var(--body)}
+.faq summary{font-weight:600;text-transform:none;letter-spacing:0;font-size:1.1rem}
+.form .group > legend{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1rem}
+
+/* accents: CC Spills (orange script) */
+.script{font-family:var(--script)}
+/* options intro on one line (desktop) */
+#options .section-intro{max-width:none}
+/* orange script highlight on a card (CC Spills accent; large size keeps it readable on white) */
+.type .highlight{font-size:1.65rem;line-height:1.15;margin:.35rem 0 .1rem;color:var(--accent)}
+
+.type .addon{font-family:var(--body);font-weight:700;font-size:.95rem;color:var(--green);margin:.1rem 0 .4rem}
+#c-addon .field{max-width:16rem}
+#c-addon[hidden],#c-cafe-qty-wrap[hidden]{display:none}
+/* Cafecito add-on: one-line tag */
+.type .addon{margin:.15rem 0 .5rem}
+.type .addon span{display:inline-block;background:var(--cream,#F3E5D7);color:#092C20;border:1.5px solid #054B39;border-radius:999px;padding:.3rem .8rem;font-family:var(--body);font-weight:700;font-size:.84rem;letter-spacing:0;line-height:1.3;max-width:100%}
+#c-addon .addon-note{margin:-.6rem 0 0 2rem;font-size:.95rem}
+
+/* order pop-up */
+.order-pop{border:0;border-radius:18px;padding:2.25rem 1.75rem 1.75rem;width:min(92vw,440px);background:#fff;color:var(--green-dark);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.order-pop::backdrop{background:rgba(9,44,32,.72)}
+.order-pop h2{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,6vw,2.6rem);line-height:1;color:var(--green);margin:0 0 .6rem}
+.order-pop p{margin:0 0 1.4rem;font-size:1.05rem}
+.order-pop .pop-btns{display:grid;gap:.75rem;border-top:1px solid #e6ddd2;padding-top:1.4rem}
+.order-pop .pop-btn{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:var(--green);color:var(--cream);border:2px solid var(--green);font-family:var(--body);font-weight:700;font-size:1.05rem;text-decoration:none;text-transform:none;letter-spacing:.02em}
+.order-pop .pop-btn:hover,.order-pop .pop-btn:focus-visible{background:var(--green-dark);border-color:var(--green-dark)}
+.order-pop .pop-btn.ghost{background:#fff;color:var(--green)}
+.order-pop .pop-btn.ghost:hover,.order-pop .pop-btn.ghost:focus-visible{background:var(--cream-light);color:var(--green-dark)}
+.order-pop .pop-close{position:absolute;top:.6rem;left:.6rem;width:44px;height:44px;border:0;background:none;font-size:2rem;line-height:1;color:var(--green-dark);cursor:pointer;border-radius:50%}
+.order-pop .pop-close:hover,.order-pop .pop-close:focus-visible{background:var(--cream-light)}
+.order-pop :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.order-pop{margin:auto;position:fixed;inset:0;height:fit-content;max-height:90vh;overflow:auto}
+
+/* sticky Order Online button */
+.sticky-order{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:min(86vw,300px);padding:0 2rem;border-radius:999px;background:var(--accent);color:var(--green-dark);border:2px solid var(--green-dark);font-family:var(--body);font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 24px rgba(9,44,32,.35);transition:transform .15s,background .15s}
+.sticky-order:hover{background:var(--cream);transform:translateX(-50%) translateY(-2px)}
+.sticky-order:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+body.has-sticky .site-foot,body.has-sticky .home-foot{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+@media print{.sticky-order{display:none}}
+/* sticky button colors: orange with cream text (brandbook) */
+.sticky-order{background:var(--accent);color:var(--cream-light);border:0;font-size:1.25rem}
+.sticky-order:hover{background:#d9432f;color:#fff}
+.sticky-order:focus-visible{outline:3px solid var(--green-dark);outline-offset:3px;box-shadow:0 0 0 6px var(--cream-light),0 8px 24px rgba(9,44,32,.35)}
+
+/* customer portal (future) */
+.portal-soon{max-width:40rem;padding:2rem 0 3rem}
+.portal-soon .lede{font-size:1.2rem;margin-bottom:1.5rem}
+.portal-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.portal-foot{color:var(--cream);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* =====================================================================
+   BRAND TYPE SCALE (Brandbook p.31–32). One size per level, every page.
+   Sofia Pro  → titles (H1, H2, H3) + small tracked labels
+   Ubuntu     → bold italic caps subheadings (service lines, market days)
+   Archivo    → body text, buttons, footer tagline
+   CC Spills  → orange script accents
+   ===================================================================== */
+:root{
+  --fs-h1:clamp(2.1rem,4.4vw,3rem);
+  --fs-h2:clamp(1.5rem,3vw,1.9rem);
+  --fs-h3:1.2rem;
+  --fs-q:1.125rem;          /* FAQ questions, phone number */
+  --fs-label:.8rem;         /* eyebrows, "Trusted by", form section names */
+  --fs-sub:.85rem;          /* Ubuntu subheadings */
+  --fs-lede:1.25rem;        /* intro under a page title */
+  --fs-body:1.125rem;
+  --fs-card:1rem;           /* body text inside narrow cards */
+  --fs-small:.95rem;        /* footer, hints, notes */
+  --fs-accent:clamp(2rem,4vw,2.75rem);
+}
+/* Titles — Sofia Pro bold caps */
+.page-hero h1{font-size:var(--fs-h1);line-height:1.05}
+.page h2,.cta-final h2{font-size:var(--fs-h2);line-height:1.1}
+.type h3,.list h2{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:var(--fs-h3);letter-spacing:.03em;line-height:1.15}
+/* FAQ questions + phone: Sofia Pro, sentence case so long questions stay readable */
+.faq summary{font-family:var(--head);font-weight:700;font-size:var(--fs-q);line-height:1.35}
+.big-link{font-family:var(--head);font-weight:700;font-size:1.35rem}
+/* Small tracked labels — Sofia Pro bold caps (like "DESDE 1992" in the brandbook) */
+.eyebrow,.trusted-label,.contact-block h3,.form .group > legend,.topbar nav a{
+  font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:var(--fs-label)}
+.topbar nav a{font-size:.85rem;letter-spacing:.14em}
+/* Subheadings — Ubuntu bold italic caps */
+.type .for.sub,.list .meta{font-family:var(--menu);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-sub);line-height:1.4}
+.home-sub,.home-nav small{font-family:var(--menu);font-style:italic;font-weight:700;text-transform:uppercase}
+/* Body — Archivo */
+body{font-size:var(--fs-body);line-height:1.6}
+.page-hero .lede,.portal-soon .lede{font-size:var(--fs-lede);line-height:1.5}
+.section-intro,.faq details > div p,.cta-final p,.list li p:not(.meta){font-size:var(--fs-body)}
+.type-body p{font-size:var(--fs-card);line-height:1.6}
+.type .for.best{font-size:.9rem}
+.site-foot-in,.nap,.field .hint,.req-note,.cta-more{font-size:var(--fs-small)}
+.cta-more{font-size:var(--fs-body)}
+/* Buttons — Archivo bold caps; orange buttons stay ≥1.2rem bold for ADA contrast */
+.btn{font-family:var(--body);font-weight:700;text-transform:uppercase;font-size:1rem;letter-spacing:.12em}
+.btn.order,.btn.big,.sticky-order{font-size:1.2rem;letter-spacing:.08em}
+.topbar .btn.call{font-size:.9rem}
+/* Accents — CC Spills */
+.page-hero .script{font-size:var(--fs-accent);line-height:1.1}
+/* phones: header buttons keep the scale (orange stays ≥1.2rem bold for contrast) */
+@media (max-width:480px){
+  .topbar .btn.order{font-size:1.2rem;letter-spacing:.08em;padding:0 .9rem}
+  .topbar .btn.call{font-size:.9rem;letter-spacing:.08em;padding:0 .8rem}
+}
+
+/* PHONE TYPE SCALE (≤600px): same brandbook roles, sized for a phone screen */
+@media (max-width:600px){
+  :root{
+    --fs-h1:1.75rem; --fs-h2:1.4rem; --fs-h3:1.05rem; --fs-q:1rem;
+    --fs-label:.72rem; --fs-sub:.76rem; --fs-lede:1.0625rem;
+    --fs-body:1rem; --fs-card:.95rem; --fs-small:.85rem; --fs-accent:1.75rem;
+  }
+  body{line-height:1.55}
+  .form label,.form .opt,.field > label{font-size:1rem}
+  .form input,.form select,.form textarea{font-size:16px}       /* stops iPhone zoom-in */
+  .big-link{font-size:1.15rem}
+  .type .for.best{font-size:.82rem}
+  .btn{font-size:.9rem;letter-spacing:.1em}
+  /* orange buttons: smallest size that still passes ADA contrast (18.7px bold) */
+  .btn.order,.btn.big,.sticky-order,.topbar .btn.order{font-size:1.17rem;letter-spacing:.06em}
+  .topbar .btn.call{font-size:.82rem}
+  .sticky-order{min-height:50px}
+  .type .highlight{font-size:1.4rem}
+  .type .addon span{font-size:.8rem}
+  .home-script{font-size:2rem}
+}
+
+/* FLUID PHONE/TABLET SIZES: scale smoothly with screen width (320px → 600px+).
+   rem-based, so a visitor's own phone text-size setting still makes it larger. */
+@media (max-width:600px){
+  :root{
+    --fs-h1:clamp(1.5rem, 1rem + 2.6vw, 1.9rem);
+    --fs-h2:clamp(1.25rem, .95rem + 1.6vw, 1.5rem);
+    --fs-h3:clamp(.98rem, .85rem + .7vw, 1.1rem);
+    --fs-lede:clamp(1rem, .9rem + .55vw, 1.125rem);
+    --fs-body:clamp(.95rem, .88rem + .35vw, 1.05rem);
+    --fs-card:clamp(.9rem, .84rem + .3vw, 1rem);
+    --fs-label:clamp(.68rem, .62rem + .3vw, .76rem);
+    --fs-sub:clamp(.72rem, .66rem + .3vw, .8rem);
+    --fs-accent:clamp(1.5rem, 1.1rem + 2vw, 1.9rem);
+  }
+}
+
+/* phones: the 3 menu links always on ONE row, spread evenly across the screen */
+@media (max-width:600px){
+  .topbar nav{width:100%}
+  .topbar nav ul{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:.5rem;width:100%;margin:0;padding:0}
+  .topbar nav li{flex:0 0 auto}
+  .topbar nav a{font-size:clamp(.64rem,.5rem + .7vw,.8rem);letter-spacing:.08em;white-space:nowrap}
+}
+@media (max-width:340px){.topbar nav a{letter-spacing:.04em}}
+@media (max-width:600px){.topbar nav a{font-size:clamp(.7rem,.6rem + .55vw,.82rem);letter-spacing:.06em}}
+@media (max-width:360px){.topbar nav a{letter-spacing:.02em}.topbar nav ul{gap:.35rem}}
+html[lang="es"] .topbar nav a{} @media (max-width:340px){html[lang="es"] .topbar nav a{font-size:.64rem;letter-spacing:0}}
+
+/* photo & video spaces */
+.photo{position:relative}
+.photo video{width:100%;height:100%;object-fit:cover;display:block}
+.media-pause{position:absolute;right:.6rem;bottom:.6rem;min-height:44px;padding:0 .9rem;border-radius:999px;border:2px solid var(--cream);background:rgba(9,44,32,.85);color:var(--cream);font:700 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.media-pause:focus-visible,.home-pause:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.home-bg video{position:absolute;inset:0}
+.home-pause{position:fixed;left:auto;right:1rem;bottom:1rem;z-index:30}
+.hide-empty-slots .photo.is-empty{display:none}
